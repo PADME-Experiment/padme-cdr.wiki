@@ -23,11 +23,13 @@ chmod 600 $HOME/.ssh/id_rsa_cdr
 ```
 These keys are needed to access the **daq** account on the PADME DAQ data servers and the PADME account **pdm** on the KLOE tape library.
 
-6. Get the latest version of the PADME CDR software from the github repository
+6. Install the [**parallel** package](https://www.gnu.org/software/parallel). This package can be installed as an individual user and does not require root access. If not installed, several data transfer tools will not work (but the main CDR server will).
+
+7. Get the latest version of the PADME CDR software from the github repository
 ```
 git clone https://github.com/PADME-Experiment/padme-cdr $HOME/padme-cdr
 ```
-7. Create a **cdr** directory where all CDR-related activities will take place and add a few needed subdirs and links:
+8. Create a **cdr** directory where all CDR-related activities will take place and add a few needed subdirs and links:
 ```
 mkdir $HOME/cdr
 cd $HOME/cdr
@@ -38,4 +40,4 @@ ln -s $HOME/padme-cdr/PadmeCDR/tools/VerifyRunsToRemove.sh VerifyRunsToRemove
 ln -s $HOME/padme-cdr/PadmeCDR/tools/VerifyRun.py VerifyRun
 ln -s $HOME/padme-cdr/PadmeCDR/tools/TransferRun.sh TransferRun
 ```
-8. The system is now ready. All CDR activities will take place from within the **cdr** directory.
+9. The system is now ready. All CDR activities will take place from within the **cdr** directory.
