@@ -6,7 +6,7 @@
 - GRID Proxies
 - [[CDR Tools]]
 
-When each of the four instances is started, it will ask for the password of the GRID-enabled certificate stored in `$HOME/.globus` (see [[CDR Setup]]). This is needed to create a long term local proxy which is then stored in `run/long_proxy` and is used by PadmeCDR to renew the short term grid-enabled proxies needed to access the LNF storage system and the CNAF tape library. This long term proxy lasts 20 days and must be explicitly renewed before it expires.
+When each of the four instances is started, it will ask for the password of the GRID-enabled certificate stored in `$HOME/.globus` (see [[CDR Setup]]). This is needed to create a long term local proxy which is then stored in `run/long_proxy` and is used by PadmeCDR to renew the short term grid-enabled proxies needed to access the LNF storage system and the CNAF tape library. This long term proxy lasts 30 days and must be explicitly renewed before it expires.
 
 The command `voms-proxy-info --file run/long_proxy --timeleft` returns the number of seconds before the long term proxy expires, while the full information about the long term proxy can be obtained with:
 ```
@@ -20,9 +20,9 @@ path      : /home/leonardi/cdr/run/long_proxy
 timeleft  : 406:44:55
 key usage : Digital Signature, Key Encipherment, Data Encipherment
 ```
-The command to renew the long term proxy for an additional 20 days is
+The command to renew the long term proxy for an additional 30 days is
 ```
-[leonardi@padmeui cdr]$ voms-proxy-init --valid 480:00 --out run/long_proxy 
+[leonardi@padmeui cdr]$ voms-proxy-init --valid 720:00 --out run/long_proxy 
 Enter GRID pass phrase for this identity:
 Created proxy in run/long_proxy.
 Your proxy is valid until Sun Dec 16 17:36:19 CET 2018
