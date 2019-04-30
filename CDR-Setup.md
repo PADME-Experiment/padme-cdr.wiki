@@ -34,7 +34,7 @@ cd $HOME/cdr
 mkdir run log
 ln -s $HOME/padme-cdr/PadmeCDR/code/PadmeCDR.py PadmeCDR
 ln -s $HOME/padme-cdr/PadmeCDR/code/CDRMonitor.py CDRMonitor
-ln -s $HOME/padme-cdr/PadmeCDR/tools/VerifyRunsToRemove.py VerifyRunsToRemove
+ln -s $HOME/padme-cdr/PadmeCDR/tools/VerifyRunsToRemove.sh VerifyRunsToRemove
 ln -s $HOME/padme-cdr/PadmeCDR/tools/VerifyRun.py VerifyRun
 ```
 8. The system is now ready. All CDR activities will take place from within the **cdr** directory.
