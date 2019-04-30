@@ -8,9 +8,9 @@
 
 The CDR packages includes several tools to execute stand-alone tasks.
 
-- [VerifyRunsToRemove](#VerifyRunsToRemove)
-- [VerifyRun](#VerifyRun)
-- [TransferRun](#TransferRun)
+- [VerifyRunsToRemove](#VerifyRunsToRemove) - Compare content of DAQ data servers with files stored at CNAF
+- [VerifyRun](#VerifyRun) - Compare data from a single run between two sites
+- [TransferRun](#TransferRun) - Copy a run from one site to another using parallel streams
 
 ***
 
