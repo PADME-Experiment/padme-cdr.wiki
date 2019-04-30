@@ -19,6 +19,7 @@ openssl pkcs12 -in myCert.p12 -nocerts -out $HOME/.globus/userkey.pem
 ```
 cp id_rsa_cdr $HOME/.ssh
 cp id_rsa_cdr.pub $HOME/.ssh
+chmod 600 $HOME/.ssh/id_rsa_cdr
 ```
 These keys are needed to access the **daq** account on the PADME DAQ data servers and the PADME account **pdm** on the KLOE tape library.
 
