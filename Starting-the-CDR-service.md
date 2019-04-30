@@ -6,23 +6,20 @@
 - [[GRID Proxies]]
 - [[CDR Tools]]
 
-The current data distribution schema requires 4 instances of PadmeCDR to run simultaneously:
+The current data distribution schema requires 3 instances of PadmeCDR to run simultaneously:
 
-1. Copy of new files from the l1padme3 DAQ data server to the LNF Tier2 disk system
+1. Copy of new files from the l1padme3 DAQ data server to the CNAF tape library
 
-2. Copy of new files from the l1padme4 DAQ data server to the LNF Tier2 disk system
+2. Copy of new files from the l1padme4 DAQ data server to the CNAF tape library
 
-3. Copy of new files from the LNF Tier2 disk system to the CNAF tape library
+3. Copy of new files from the CNAF tape library to the KLOE tape library
 
-4. Copy of new files from the LNF Tier2 disk system to the KLOE tape library
-
-To start the four instances you must run the following commands:
+To start the three instances you must run the following commands:
 ```
 cd $HOME/cdr
-./PadmeCDR -S DAQ -D LNF -s l1padme3
-./PadmeCDR -S DAQ -D LNF -s l1padme4
-./PadmeCDR -S LNF -D CNAF
-./PadmeCDR -S LNF -D KLOE
+./PadmeCDR -S DAQ -D CNAF -s l1padme3
+./PadmeCDR -S DAQ -D CNAF -s l1padme4
+./PadmeCDR -S CNAF -D KLOE
 ```
 The complete syntax of PadmeCDR is
 ```
@@ -33,15 +30,17 @@ PadmeCDR [-S src_site -D dst_site] [-L site] [-s data_srv] [-i] [-h]
                   ALL will compare content of all sites (SLOW!)
   -s data_srv     Data server from which data are copied ['l1padme3', 'l1padme4']
                   N.B. -s is only used when -S/-L is DAQ
+  -Y year         Specify year of data taking to copy. Default: current year
+  -a after_date   Only transfer runs collected after specified date (included). Format: yyyymmdd. Default: no limit
+  -b before_date  Only transfer runs collected before specified date (included). Format: yyyymmdd. Default: no limit
   -i              Run the PadmeCDR server in interactive mode
   -h              Show this help message and exit
 ```
 Each instance of PadmeCDR will append a full log of its activities to the `log/PadmeCDRServer_<SRC>_<DST>.log` file. The log files of the four instances are therefore:
 ```
-log/PadmeCDRServer_DAQ_l1padme3_LNF.log
-log/PadmeCDRServer_DAQ_l1padme4_LNF.log
-log/PadmeCDRServer_LNF_CNAF.log
-log/PadmeCDRServer_LNF_KLOE.log
+log/PadmeCDRServer_DAQ_l1padme3_CNAF.log
+log/PadmeCDRServer_DAQ_l1padme4_CNAF.log
+log/PadmeCDRServer_CNAF_KLOE.log
 ```
 Note that these log files are updated even when the `-i` option is selected.
 
