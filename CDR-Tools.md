@@ -6,6 +6,14 @@
 - [[GRID Proxies]]
 - CDR Tools
 
+The CDR packages includes several tools to execute stand-alone tasks.
+
+- [VerifyRunsToRemove](#VerifyRunsToRemove)
+- [VerifyRun](#VerifyRun)
+- [TransferRun](#TransferRun)
+
+***
+
 ### VerifyRunsToRemove
 VerifyRunsToRemove compares the current content of the DAQ data servers (l1padme3 and l1padme4) with the files already stored on the CNAF Tape Library and reports a list of run directories which can be safely removed from the data servers.
 
@@ -25,6 +33,8 @@ If no arguments are given, the script will get a full list of the rawdata files 
 ...etc...etc...
 ```
 Please note that, to improve performance, files are just checked for existance in the CNAF Tape Library. The `-c` option enables the much safer but much much slower adler32 checksum verification of the compared files. If you feel paranoid and there is plenty of time before the data servers fill up, you can enable this feature. However note that an adler32 checksum verification is active during each step of the PadmeCDR file copying process, so in principle this check is redundant.
+
+***
 
 ### VerifyRun
 VerifyRun checks if all the files of a given run matches between two sites. 
@@ -66,6 +76,8 @@ run_0000000_20190208_163140_lvl1_04_453.root - OK - size  243332928
 === Run run_0000000_20190208_163140 matches between CNAF and LNF ===
 ```
 If the -c option (enable checksum) is used, the program retrieves the checksum of each file from both sites: this can be very slow!
+
+***
 
 ### TransferRun
 TransferRun can be used to transfer all the files of a given run from one site to another or from one site to a local disk area. The [**parallel** package](https://www.gnu.org/software/parallel) is used to parallelize the copy process and must therefore be installed on the CDR server.
