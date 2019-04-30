@@ -23,20 +23,18 @@ chmod 600 $HOME/.ssh/id_rsa_cdr
 ```
 These keys are needed to access the **daq** account on the PADME DAQ data servers and the PADME account **pdm** on the KLOE tape library.
 
-6. Get the latest version of the PADME software framework from the github repository and select the **develop** branch
+6. Get the latest version of the PADME CDR software from the github repository
 ```
-git clone https://github.com/PADME-Experiment/padme-fw $HOME/padme-fw
-cd $HOME/padme-fw
-git checkout develop
+git clone https://github.com/PADME-Experiment/padme-cdr $HOME/padme-cdr
 ```
 7. Create a **cdr** directory where all CDR-related activities will take place and add a few needed subdirs and links:
 ```
 mkdir $HOME/cdr
 cd $HOME/cdr
 mkdir run log
-ln -s $HOME/padme-fw/PadmeCDR/code/PadmeCDR.py PadmeCDR
-ln -s $HOME/padme-fw/PadmeCDR/code/CDRMonitor.py CDRMonitor
-ln -s $HOME/padme-fw/PadmeCDR/tools/VerifyRunsToRemove.py VerifyRunsToRemove
-ln -s $HOME/padme-fw/PadmeCDR/tools/VerifyRun.py VerifyRun
+ln -s $HOME/padme-cdr/PadmeCDR/code/PadmeCDR.py PadmeCDR
+ln -s $HOME/padme-cdr/PadmeCDR/code/CDRMonitor.py CDRMonitor
+ln -s $HOME/padme-cdr/PadmeCDR/tools/VerifyRunsToRemove.py VerifyRunsToRemove
+ln -s $HOME/padme-cdr/PadmeCDR/tools/VerifyRun.py VerifyRun
 ```
 8. The system is now ready. All CDR activities will take place from within the **cdr** directory.
