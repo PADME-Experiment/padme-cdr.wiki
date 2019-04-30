@@ -12,43 +12,57 @@ VerifyRunsToRemove compares the current content of the DAQ data servers (l1padme
 The tool syntax is:
 ```
 [leonardi@padmeui cdr]$ ./VerifyRunsToRemove -h
-VerifyRunsToRemove [-s server] [-c] [-Y year] [-v] [-h]
-  -s server  Select a single DAQ data server to check (default: check both servers)
-  -c         Enable checksum verification of files (safer but VERY SLOW)
-  -Y year    Look for data from given year (default: current year)
-  -v         Run in verbose mode (repeat to increase verbose output)
-  -h         Show this help message and exit
+Usage: ./VerifyRunsToRemove [-D dst_site] [-y year] [-h]
+Default: compare content of year 2019 on DAQ servers with CNAF
 ```
-If no arguments are given, the script will get a full list of the rawdata files on the data servers and print a line for each run directory specifying if that directory can be deleted or not. E.g.
+If no arguments are given, the script will get a full list of the rawdata files on the data servers and print a line for each run directory specifying if all the files in that directory are also present at CNAF or if there are differences: in this last case the run must NOT be deleted on the DAQ data servers.
 ```
 [leonardi@padmeui cdr]$ ./VerifyRunsToRemove
-l1padme3 - run_0000000_20181126_133741 - can be removed
-l1padme3 - run_0000000_20181126_161842 - can be removed
-l1padme3 - run_0000000_20181127_060739 - can be removed
-l1padme3 - run_0000000_20181127_112351 - can be removed
-l1padme3 - run_0000000_20181128_002515 - can be removed
-l1padme3 - run_0000000_20181128_010424 - can be removed
-l1padme3 - run_0000000_20181128_020950 - *** DO NOT REMOVE ***
-l1padme3 - run_0000000_20181128_095733 - *** DO NOT REMOVE ***
-l1padme4 - run_0000000_20181120_024022 - can be removed
-l1padme4 - run_0000000_20181120_145341 - can be removed
-l1padme4 - run_0000000_20181121_030917 - can be removed
-l1padme4 - run_0000000_20181121_101253 - can be removed
-l1padme4 - run_0000000_20181121_112534 - can be removed
+=== Run run_0000000_20190219_094513 matches between DAQ(l1padme3) and CNAF ===
+=== Run run_0000000_20190219_111647 matches between DAQ(l1padme3) and CNAF ===
+=== Run run_0000000_20190219_155018 matches between DAQ(l1padme3) and CNAF ===
+=== Run run_0000000_20190219_201526 matches between DAQ(l1padme3) and CNAF ===
 ...etc...etc...
 ```
 Please note that, to improve performance, files are just checked for existance in the CNAF Tape Library. The `-c` option enables the much safer but much much slower adler32 checksum verification of the compared files. If you feel paranoid and there is plenty of time before the data servers fill up, you can enable this feature. However note that an adler32 checksum verification is active during each step of the PadmeCDR file copying process, so in principle this check is redundant.
 
 ### VerifyRun
-VerifyRun checks if all files of a given run have been correctly copied from the DAQ server to LNF and CNAF. As it retrieves the checksum of each file from the three sites, it is quite slow. Any file missing from a site or with the wrong checksum is reported.
+VerifyRun checks if all the files of a given run matches between two sites. 
 
 The tool syntax is:
 ```
 [leonardi@padmeui cdr]$ ./VerifyRun -h
-VerifyRun -r run -s server [-c] [-Y year] [-h]
-  -r run     Select run to verify
-  -s server  Select DAQ data server where run can was stored
-  -Y year    Look for data from given year (default: current year)
-  -v         Run in verbose mode
-  -h         Show this help message and exit
+VerifyRun -R run_name [-S src_site] [-D dst_site] [-s daq_server] [-Y year] [-c] [-v] [-h]
+  -R run_name     Name of run to verify
+  -S src_site     Source site. Default: CNAF. Available ['LNF', 'LNF2', 'CNAF', 'KLOE', 'DAQ']
+  -D dst_site     Destination site. Default: LNF. Available ['LNF', 'LNF2', 'CNAF', 'KLOE', 'DAQ']
+  -s daq_server   Name of data server if src_site or dst_site is DAQ. Available ['l1padme3', 'l1padme4']
+  -Y year         Specify year of data taking. Default: year from run name
+  -c              Enable checksum verification (very time consuming!)
+  -v              Enable verbose mode (repeat to increase level)
+  -h              Show this help message and exit
 ```
+The -v option can be repeated multiple times to activate more detailed reports:
+```
+[leonardi@padmeui cdr]$ ./VerifyRun -R run_0000000_20190208_163140
+=== Run run_0000000_20190208_163140 matches between CNAF and LNF ===
+[leonardi@padmeui cdr]$ ./VerifyRun -R run_0000000_20190208_163140 -v
+
+=== VerifyRun run_0000000_20190208_163140 between CNAF and LNF ===
+2019-04-30 08:54:55 - at CNAF          run run_0000000_20190208_163140 contains 2270 files
+2019-04-30 08:54:57 - at LNF           run run_0000000_20190208_163140 contains 2270 files
+=== Run run_0000000_20190208_163140 matches between CNAF and LNF ===
+[leonardi@padmeui cdr]$ ./VerifyRun -R run_0000000_20190208_163140 -v -v
+
+=== VerifyRun run_0000000_20190208_163140 between CNAF and LNF ===
+2019-04-30 08:55:24 - at CNAF          run run_0000000_20190208_163140 contains 2270 files
+2019-04-30 08:55:25 - at LNF           run run_0000000_20190208_163140 contains 2270 files
+2019-04-30 08:55:25 - Starting verification of run run_0000000_20190208_163140 (2270 files) between CNAF and LNF
+run_0000000_20190208_163140_lvl1_00_000.root - OK - size  976438547
+run_0000000_20190208_163140_lvl1_00_001.root - OK - size  976438517
+... 2270 files listed ...
+run_0000000_20190208_163140_lvl1_04_452.root - OK - size  906011225
+run_0000000_20190208_163140_lvl1_04_453.root - OK - size  243332928
+=== Run run_0000000_20190208_163140 matches between CNAF and LNF ===
+```
+If the -c option (enable checksum) is used, the program retrieves the checksum of each file from both sites: this can be very slow!
