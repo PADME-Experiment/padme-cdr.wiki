@@ -68,7 +68,7 @@ run_0000000_20190208_163140_lvl1_04_453.root - OK - size  243332928
 If the -c option (enable checksum) is used, the program retrieves the checksum of each file from both sites: this can be very slow!
 
 ### TransferRun
-TransferRun can be used to transfer all the files of a given run from one site to another or from one site to a local disk area. The [*parallel* package](https://www.gnu.org/software/parallel) is used to parallelize the copy process and must therefore be installed on the CDR server.
+TransferRun can be used to transfer all the files of a given run from one site to another or from one site to a local disk area. The [**parallel** package](https://www.gnu.org/software/parallel) is used to parallelize the copy process and must therefore be installed on the CDR server.
 
 The tool syntax is:
 ```
