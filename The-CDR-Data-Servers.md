@@ -24,6 +24,10 @@ This is a GRID-enabled disk-based storage system connected to the Tier2 at the I
 
 This is the primary GRID-enabled tape-based storage system for the PADME experiment. It is located at the INFN CNAF Tier1 system in Bologna. Here PADME has a dedicated 500TB tape volume where all data (rawdata, recodata, mcdata, ...) produced by the collaboration are copied for permanent storage. Within CDR it is identified as `CNAF`.
 
-**4. KLOE tape library**
+**4. CNAF disk area**
+
+This is a GRID-enabled disk-based storage system located at the INFN CNAF Tier1 site in Bologna. Here PADME has a dedicated 100TB disk area, identified as `CNAF2`, which can be used as a temporary buffer for event reconstruction, Monte Carlo production, and data transfer.
+
+**5. KLOE tape library**
 
 This is the secondary **non-GRID-enabled** tape-based storage system for the PADME experiment. It is located by the KLOE experiment at the INFN LNF. Here PADME has a dedicated 350TB tape volume where all rawdata produced by the collaboration are copied as an emergency backup in case of faults at the CNAF tape library. Within CDR it is identified as `KLOE`.
