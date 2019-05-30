@@ -80,16 +80,22 @@ If the -c option (enable checksum) is used, the program retrieves the checksum o
 ***
 
 ### TransferRun
-TransferRun can be used to transfer all the files of a given run from one site to another or from one site to a local disk area. The [**parallel** package](https://www.gnu.org/software/parallel) is used to parallelize the copy process and must therefore be installed on the CDR server.
+TransferRun can be used to transfer all the files of a given run from one site to another. The [**parallel** package](https://www.gnu.org/software/parallel) is used to parallelize the copy process and must therefore be installed on the CDR server.
 
 The tool syntax is:
 ```
 [leonardi@padmeui cdr]$ ./TransferRun -h
-Usage: ./TransferRun -r run [-S src_site] [-D dst_site] [-L dst_dir] [-y year] [-j jobs] [-h]
-Available source sites: CNAF LNF LNF2
-Available destination sites: CNAF LNF LNF2 LOCAL
-Default: copy from CNAF to LOCAL
+TransferRun -R run_name [-S src_site] [-D dst_site] [-s src_dir]  [-d dst_dir] [-j jobs] [-h]
+  -R run_name     Name of run to recover
+  -S src_site     Source site. Default: CNAF
+  -D dst_site     Destination site. Default: LNF
+  -s src_dir      Path to data directory if source is LOCAL, name of data server if source is DAQ.
+  -d dst_dir      Path to data directory if destination is LOCAL, name of data server if destination is DAQ.
+  -j jobs         Number of parallel jobs to use. Default: 20
+  -h              Show this help message and exit
+  Available sites:   ['LNF', 'LNF2', 'CNAF', 'CNAF2', 'LOCAL', 'DAQ', 'KLOE']
+  Available DAQ servers: ['l1padme3', 'l1padme4']
 ```
 Please note that:
-- The KLOE tape library is not supported as it requires special access procedures.
+- The KLOE tape library is not supported as a source site as it requires special access procedures.
 - The program does not include an internal check that the files were correctly copied: when TransferRun finsihes, it is recommended to use VerifyRun to verify if the two copies of the run are consistent. If not, the TransferRun command can be re-issued and it will try to transfer all missing files.
