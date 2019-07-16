@@ -23,7 +23,7 @@ cd $HOME/cdr
 ```
 The complete syntax of PadmeCDR is
 ```
-PadmeCDR [-S src_site -D dst_site] [-L site] [-s data_srv] [-i] [-h]
+PadmeCDR [-S src_site -D dst_site] [-L site] [-s data_srv] [-Y year] [-a after] [-b before] [-i] [-h]
   -S src_site     Source site ['DAQ', 'LNF', 'CNAF']
   -D dst_site     Destination site ['LNF', 'CNAF', 'KLOE']
   -L site         Get list of files at given site ['ALL', 'DAQ', 'LNF', 'CNAF', 'KLOE']
