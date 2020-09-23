@@ -26,13 +26,13 @@ Default: compare content of year 2019 on DAQ servers with CNAF
 If no arguments are given, the script will get a full list of the rawdata files on the data servers and print a line for each run directory specifying if all the files in that directory are also present at CNAF or if there are differences: in this last case the run must NOT be deleted on the DAQ data servers.
 ```
 [leonardi@padmeui cdr]$ ./VerifyRunsToRemove
-=== Run run_0000000_20190219_094513 matches between DAQ(l1padme3) and CNAF ===
-=== Run run_0000000_20190219_111647 matches between DAQ(l1padme3) and CNAF ===
-=== Run run_0000000_20190219_155018 matches between DAQ(l1padme3) and CNAF ===
-=== Run run_0000000_20190219_201526 matches between DAQ(l1padme3) and CNAF ===
+=== Run run_0030359_20200918_045417 - Successful match between DAQ(l1padme3) and CNAF ===
+=== Run run_0030361_20200918_052035 - Successful match between DAQ(l1padme3) and CNAF ===
+=== Run run_0030362_20200918_053342 - Successful match between DAQ(l1padme3) and CNAF ===
+=== Run run_0030364_20200918_151107 - Successful match between DAQ(l1padme3) and CNAF ===
 ...etc...etc...
 ```
-Please note that, to improve performance, files are just checked for existance in the CNAF Tape Library. The `-c` option enables the much safer but much much slower adler32 checksum verification of the compared files. If you feel paranoid and there is plenty of time before the data servers fill up, you can enable this feature. However note that an adler32 checksum verification is active during each step of the PadmeCDR file copying process, so in principle this check is redundant.
+Please note that, to improve performance, files are just checked for existance and size in the CNAF Tape Library. The `-c` option enables the safer but (much much) slower adler32 checksum verification of the compared files. If you feel paranoid and there is plenty of time before the data servers fill up, you can enable this feature. However note that an adler32 checksum verification is active during each step of the PadmeCDR file copying process, so in principle this check is redundant.
 
 ***
 
