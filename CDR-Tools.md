@@ -101,4 +101,4 @@ TransferRun -R run_name [-S src_site] [-D dst_site] [-s src_dir]  [-d dst_dir] [
 ```
 Please note that:
 - The KLOE tape library is not supported as a source site as it requires special access procedures.
-- The program does not include an internal check that the files were correctly copied: when TransferRun finsihes, it is recommended to use VerifyRun to verify if the two copies of the run are consistent. If not, the TransferRun command can be re-issued and it will try to transfer all missing files.
+- The program does not include an internal check that the files were correctly copied: when TransferRun finishes, it is recommended to use VerifyRun to verify if the two copies of the run are consistent. If not, the TransferRun command can be re-issued and it will try to transfer all missing files.
