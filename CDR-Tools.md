@@ -42,38 +42,41 @@ VerifyRun checks if all the files of a given run matches between two sites.
 The tool syntax is:
 ```
 [leonardi@padmeui cdr]$ ./VerifyRun -h
-VerifyRun -R run_name [-S src_site] [-D dst_site] [-s daq_server] [-Y year] [-c] [-v] [-h]
+VerifyRun -R run_name [-S src_site] [-D dst_site] [-s src_dir] [-d dst_dir] [-Y year] [-c] [-v] [-h]
   -R run_name     Name of run to verify
-  -S src_site     Source site. Default: CNAF. Available ['LNF', 'LNF2', 'CNAF', 'KLOE', 'DAQ']
-  -D dst_site     Destination site. Default: LNF. Available ['LNF', 'LNF2', 'CNAF', 'KLOE', 'DAQ']
-  -s daq_server   Name of data server if src_site or dst_site is DAQ. Available ['l1padme3', 'l1padme4']
+  -S src_site     Source site.
+  -D dst_site     Destination site.
+  -s src_dir      Path to data directory if source is LOCAL, name of data server if source is DAQ.
+  -d dst_dir      Path to data directory if destination is LOCAL, name of data server if destination is DAQ.
   -Y year         Specify year of data taking. Default: year from run name
   -c              Enable checksum verification (very time consuming!)
   -v              Enable verbose mode (repeat to increase level)
   -h              Show this help message and exit
+  Available sites:   ['LNF', 'LNF2', 'CNAF', 'CNAF2', 'KLOE', 'DAQ', 'LOCAL']
+  Available servers: ['l1padme3', 'l1padme4']
 ```
 The -v option can be repeated multiple times to activate more detailed reports:
 ```
-[leonardi@padmeui cdr]$ ./VerifyRun -R run_0000000_20190208_163140
-=== Run run_0000000_20190208_163140 matches between CNAF and LNF ===
-[leonardi@padmeui cdr]$ ./VerifyRun -R run_0000000_20190208_163140 -v
+[leonardi@padmeui cdr]$ ./VerifyRun -R run_0030359_20200918_045417
+=== Run run_0030359_20200918_045417 - Successful match between CNAF and LNF ===
+[leonardi@padmeui cdr]$ ./VerifyRun -R run_0030359_20200918_045417 -v
 
-=== VerifyRun run_0000000_20190208_163140 between CNAF and LNF ===
-2019-04-30 08:54:55 - at CNAF          run run_0000000_20190208_163140 contains 2270 files
-2019-04-30 08:54:57 - at LNF           run run_0000000_20190208_163140 contains 2270 files
-=== Run run_0000000_20190208_163140 matches between CNAF and LNF ===
-[leonardi@padmeui cdr]$ ./VerifyRun -R run_0000000_20190208_163140 -v -v
+=== VerifyRun run_0030359_20200918_045417 between CNAF and LNF ===
+2020-09-23 10:11:51 - at CNAF          run run_0030359_20200918_045417 contains 5 files
+2020-09-23 10:11:51 - at LNF           run run_0030359_20200918_045417 contains 5 files
+=== Run run_0030359_20200918_045417 - Successful match between CNAF and LNF ===
+[leonardi@padmeui cdr]$ ./VerifyRun -R run_0030359_20200918_045417 -v -v
 
-=== VerifyRun run_0000000_20190208_163140 between CNAF and LNF ===
-2019-04-30 08:55:24 - at CNAF          run run_0000000_20190208_163140 contains 2270 files
-2019-04-30 08:55:25 - at LNF           run run_0000000_20190208_163140 contains 2270 files
-2019-04-30 08:55:25 - Starting verification of run run_0000000_20190208_163140 (2270 files) between CNAF and LNF
-run_0000000_20190208_163140_lvl1_00_000.root - OK - size  976438547
-run_0000000_20190208_163140_lvl1_00_001.root - OK - size  976438517
-... 2270 files listed ...
-run_0000000_20190208_163140_lvl1_04_452.root - OK - size  906011225
-run_0000000_20190208_163140_lvl1_04_453.root - OK - size  243332928
-=== Run run_0000000_20190208_163140 matches between CNAF and LNF ===
+=== VerifyRun run_0030359_20200918_045417 between CNAF and LNF ===
+2020-09-23 10:12:24 - at CNAF          run run_0030359_20200918_045417 contains 5 files
+2020-09-23 10:12:24 - at LNF           run run_0030359_20200918_045417 contains 5 files
+2020-09-23 10:12:24 - Starting verification of run run_0030359_20200918_045417 (5 files) between CNAF and LNF
+run_0030359_20200918_045417_lvl1_00_000.root - OK - size        442
+run_0030359_20200918_045417_lvl1_01_000.root - OK - size        442
+run_0030359_20200918_045417_lvl1_02_000.root - OK - size        442
+run_0030359_20200918_045417_lvl1_03_000.root - OK - size        442
+run_0030359_20200918_045417_lvl1_04_000.root - OK - size        442
+=== Run run_0030359_20200918_045417 - Successful match between CNAF and LNF ===
 ```
 If the -c option (enable checksum) is used, the program retrieves the checksum of each file from both sites: this can be very slow!
 
