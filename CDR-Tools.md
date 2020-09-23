@@ -59,14 +59,14 @@ The -v option can be repeated multiple times to activate more detailed reports:
 ```
 [leonardi@padmeui cdr]$ ./VerifyRun -R run_0030359_20200918_045417
 === Run run_0030359_20200918_045417 - Successful match between CNAF and LNF ===
-[leonardi@padmeui cdr]$ ./VerifyRun -R run_0030359_20200918_045417 -v
 
+[leonardi@padmeui cdr]$ ./VerifyRun -R run_0030359_20200918_045417 -v
 === VerifyRun run_0030359_20200918_045417 between CNAF and LNF ===
 2020-09-23 10:11:51 - at CNAF          run run_0030359_20200918_045417 contains 5 files
 2020-09-23 10:11:51 - at LNF           run run_0030359_20200918_045417 contains 5 files
 === Run run_0030359_20200918_045417 - Successful match between CNAF and LNF ===
-[leonardi@padmeui cdr]$ ./VerifyRun -R run_0030359_20200918_045417 -v -v
 
+[leonardi@padmeui cdr]$ ./VerifyRun -R run_0030359_20200918_045417 -v -v
 === VerifyRun run_0030359_20200918_045417 between CNAF and LNF ===
 2020-09-23 10:12:24 - at CNAF          run run_0030359_20200918_045417 contains 5 files
 2020-09-23 10:12:24 - at LNF           run run_0030359_20200918_045417 contains 5 files
