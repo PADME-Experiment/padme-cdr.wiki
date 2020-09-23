@@ -32,7 +32,7 @@ If no arguments are given, the script will get a full list of the rawdata files 
 === Run run_0030364_20200918_151107 - Successful match between DAQ(l1padme3) and CNAF ===
 ...etc...etc...
 ```
-Please note that, to improve performance, files are just checked for existance and size in the CNAF Tape Library. The `-c` option enables the safer but (much much) slower adler32 checksum verification of the compared files. If you feel paranoid and there is plenty of time before the data servers fill up, you can enable this feature. However note that an adler32 checksum verification is active during each step of the PadmeCDR file copying process, so in principle this check is redundant.
+Please note that, to improve performance, files are just checked for existance and size in the CNAF Tape Library. The `-c` option enables the safer but (much much) slower adler32 checksum verification of the compared files. If you feel paranoid and there is plenty of time before the data servers fill up, you can enable this feature. However, note that an adler32 checksum verification is active during each step of the PadmeCDR file copying process, so in principle this check is redundant.
 
 ***
 
