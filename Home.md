@@ -7,4 +7,5 @@ This section explains how the PADME Central Data Recording (CDR) system works an
 - [[Stopping the CDR service]]
 - [[GRID Proxies]]
 - [[CDR Tools]]
+- [[The KLOE Tape Library]]
 
