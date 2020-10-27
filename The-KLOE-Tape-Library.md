@@ -1,10 +1,10 @@
 The KLOE Tape Library is hosted at LNF and is managed by [Giuseppe Fabio Fortugno](mailto:giuseppe.fortugno@lnf.infn.it). The library is not interfaced to the GRID and is only accessible with `ssh/scp` connections to the `fibm15.lnf.infn.it` node with user `pdm` (ask Emanuele for the password).
 
 All PADME rawdata files are copied from the CNAF tape library to the KLOE tape library with an automatic procedure which takes into account a problem with the GFAL2 tools when using `scp` to copy a file to the fibm15 node. Each file is:
-* copied from CNAF to the `/tmp` area on the padmeui node using `gfal-copy`
-* copied from the `/tmp` area on padmeui to the `/pdm/tmp` area on fibm15 using `scp`
-* checked for completeness on fibm15 using the ADLER32 algorithm
-* moved to the disk buffer area on fibm15 at `/pdm/padme/daq/<year>/rawdata/<run_name>/`
+* copied from **CNAF** to the `/tmp` area on the **padmeui** node using `gfal-copy`
+* copied from the `/tmp` area on **padmeui** to the `/pdm/tmp` area on **fibm15** using `scp`
+* checked for completeness on **fibm15** using the ADLER32 algorithm
+* moved to the disk buffer area on **fibm15** at `/pdm/padme/daq/<year>/rawdata/<run_name>/`
 
 Each night all files found in the `/pdm/padme` disk buffer area are automatically migrated to the actual tape library.
 
