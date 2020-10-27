@@ -5,6 +5,7 @@
 - [[Stopping the CDR service]]
 - [[GRID Proxies]]
 - [[CDR Tools]]
+- [[The KLOE Tape Library]]
 
 The current data distribution schema requires 3 instances of PadmeCDR to run simultaneously:
 
