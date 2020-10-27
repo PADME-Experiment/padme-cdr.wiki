@@ -28,4 +28,8 @@ Session established with server FIBM0C: AIX
    797,744,809  B  07/09/20   01:31:27    /pdm/padme/daq/2020/rawdata/run_0030099_20200707_182453/run_0030099_20200707_182453_lvl1_00_364.root Never Archive Date: 07/09/20
 ...
 ```
-To retrieve files from the tape library, they must be staged in to the disk buffer and then can be copied via scp.
+To retrieve files from the tape library, they must be **staged in** to the disk buffer and then can be copied via `scp`. To stage in files/directories to the disk buffer the command is `dsmc retrieve`. E.g. to stage in a full directory:
+```
+dsmc retrieve /pdm/padme/daq/2020/rawdata/run_0030486_20201008/  /pdm/padme/daq/2020/rawdata/
+```
+
