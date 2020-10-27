@@ -5,6 +5,7 @@
 - [[Stopping the CDR service]]
 - [[GRID Proxies]]
 - [[CDR Tools]]
+- [[The KLOE Tape Library]]
 
 These are the steps required for a user to run the PADME CDR on **padmeui**:
 1. Obtain a personal account from the [INFN LNF computing services](http://www.lnf.infn.it/computing/): this is needed for any computing-related activities at LNF and is mandatory to take shifts and access the PADME DAQ system.
