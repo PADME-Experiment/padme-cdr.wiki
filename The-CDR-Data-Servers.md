@@ -5,6 +5,7 @@
 - [[Stopping the CDR service]]
 - [[GRID Proxies]]
 - [[CDR Tools]]
+- [[The KLOE Tape Library]]
 
 PADME data can be stored into 4 different storage systems:
 
