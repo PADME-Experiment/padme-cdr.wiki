@@ -9,13 +9,13 @@
 
 The current data distribution schema requires 7 instances of PadmeCDR to run simultaneously:
 
-1. Copy of new files from the l1padme3 DAQ data server to the LNF disk storage (runs on padmeui)
+1. Copy of new files from the l1padme3 DAQ data server to the LNF Tier2 disk storage (runs on padmeui)
 
-2. Copy of new files from the l1padme4 DAQ data server to the LNF disk storage (runs on padmeui)
+2. Copy of new files from the l1padme4 DAQ data server to the LNF Tier2 disk storage (runs on padmeui)
 
-3. Copy of new files from the l0padme2 MM data server to the LNF disk storage (runs on padmeui)
+3. Copy of new files from the l0padme2 MM data server to the LNF Tier2 disk storage (runs on padmeui)
 
-4. Copy of new files from the 192.168.60.10 TMM data server to the LNF disk storage (runs on padmeui)
+4. Copy of new files from the 192.168.60.10 TMM data server to the LNF Tier2 disk storage (runs on padmeui)
 
 5. Copy of DAQ new files from LNF disk storage to the CNAF tape library (runs on tier2-ui004)
 
