@@ -5,7 +5,7 @@
 - [[Stopping the CDR service]]
 - [[GRID Proxies]]
 - [[CDR Tools]]
-- The KLOE Tape Library
+- The KLOE Tape Library (obsolete)
 
 The KLOE Tape Library is hosted at LNF and is managed by [Giuseppe Fabio Fortugno](mailto:giuseppe.fortugno@lnf.infn.it). The library is not interfaced to the GRID and is only accessible with `ssh/scp` connections to the `fibm15.lnf.infn.it` node with user `pdm` (ask Emanuele for the password).
 
