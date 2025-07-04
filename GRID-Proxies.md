@@ -28,4 +28,33 @@ Enter GRID pass phrase for this identity:
 Created proxy in run/long_proxy.
 Your proxy is valid until Sun Dec 16 17:36:19 CET 2018
 ```
+As an alternative, the padme-cdr package includes a short script to renew the long term proxy showing some more information
+```
+[leonardi@tier2-ui004 cdr]$ padme-cdr/PadmeCDR/tools/RenewLongProxy.py
+> voms-proxy-info --file ./run/long_proxy
+subject   : /DC=org/DC=terena/DC=tcs/C=IT/O=Istituto Nazionale di Fisica Nucleare/CN=Emanuele Leonardi leonardi@infn.it/CN=351426257
+issuer    : /DC=org/DC=terena/DC=tcs/C=IT/O=Istituto Nazionale di Fisica Nucleare/CN=Emanuele Leonardi leonardi@infn.it
+identity  : /DC=org/DC=terena/DC=tcs/C=IT/O=Istituto Nazionale di Fisica Nucleare/CN=Emanuele Leonardi leonardi@infn.it
+type      : RFC3820 compliant impersonation proxy
+strength  : 2048
+path      : /home/leonardi/cdr/./run/long_proxy
+timeleft  : 481:18:28
+key usage : Digital Signature, Key Encipherment
+- Creating 30-days long-lived proxy file ./run/long_proxy
+> voms-proxy-init --valid 720:00 --out ./run/long_proxy
+Enter GRID pass phrase for this identity:                <--- Input your .globus password here
+
+Created proxy in ./run/long_proxy.
+
+Your proxy is valid until Sun Aug 03 08:55:42 CEST 2025
+> voms-proxy-info --file ./run/long_proxy
+subject   : /DC=org/DC=terena/DC=tcs/C=IT/O=Istituto Nazionale di Fisica Nucleare/CN=Emanuele Leonardi leonardi@infn.it/CN=1236279869
+issuer    : /DC=org/DC=terena/DC=tcs/C=IT/O=Istituto Nazionale di Fisica Nucleare/CN=Emanuele Leonardi leonardi@infn.it
+identity  : /DC=org/DC=terena/DC=tcs/C=IT/O=Istituto Nazionale di Fisica Nucleare/CN=Emanuele Leonardi leonardi@infn.it
+type      : RFC3820 compliant impersonation proxy
+strength  : 2048
+path      : /home/leonardi/cdr/./run/long_proxy
+timeleft  : 719:59:57
+key usage : Digital Signature, Key Encipherment
+```
 Note that the long term proxy can be renewed without restarting the PadmeCDR instances: the new proxy will be automatically used when needed.
