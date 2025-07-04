@@ -5,7 +5,7 @@
 - [[Stopping the CDR service]]
 - [[GRID Proxies]]
 - CDR Tools
-- [[The KLOE Tape Library]]
+- [[The KLOE Tape Library]] (obsolete)
 
 The CDR packages includes several tools to execute stand-alone tasks.
 
