@@ -5,7 +5,7 @@
 - [[Stopping the CDR service]]
 - GRID Proxies
 - [[CDR Tools]]
-- [[The KLOE Tape Library]]
+- [[The KLOE Tape Library]] (obsolete)
 
 When each of the four instances is started, it will ask for the password of the GRID-enabled certificate stored in `$HOME/.globus` (see [[CDR Setup]]). This is needed to create a long term local proxy which is then stored in `run/long_proxy` and is used by PadmeCDR to renew the short term grid-enabled proxies needed to access the LNF storage system and the CNAF tape library. This long term proxy lasts 30 days and must be explicitly renewed before it expires.
 
